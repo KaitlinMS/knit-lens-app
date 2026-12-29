@@ -1,0 +1,13 @@
+services:
+  knit-lens:
+    build:
+      context: .
+    container_name: knit-lens
+    ports:
+      - "3010:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
